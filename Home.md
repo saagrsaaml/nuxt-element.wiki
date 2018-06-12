@@ -1,4 +1,4 @@
-**1.**vue init nuxt-community/starter-template <project-name>
+1.vue init nuxt-community/starter-template <project-name>
 2.yarn add iview
 3.create iview.js plugin inside plugin/.
 
@@ -11,7 +11,7 @@ Vue.use(iView)
 module.exports = {
   plugins: ['~/plugins/iview']
 }
----------or----------------
+------------or----------------
 module.exports = {
   plugins: [
 	{ src: '~/plugins/iview', ssr: false }
