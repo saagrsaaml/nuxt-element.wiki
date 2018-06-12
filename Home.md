@@ -4,10 +4,10 @@
 
 3.create iview.js plugin inside plugin/.
 
-`import Vue from 'vue'`
-`import iView from 'iview'`
+`import Vue from 'vue'
+import iView from 'iview'
 
-`Vue.use(iView)`
+Vue.use(iView)`
 
 4.Then, we add the file inside the plugins key of nuxt.config.js
 `module.exports = {`
