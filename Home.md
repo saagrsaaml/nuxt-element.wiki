@@ -1,5 +1,7 @@
 1.vue init nuxt-community/starter-template <project-name>
+
 2.yarn add iview
+
 3.create iview.js plugin inside plugin/.
 
 `import Vue from 'vue'`
@@ -40,7 +42,9 @@ We can update our nuxt.config.js to add iview in the vendor bundle:
 `}`
 
 7.yarn add less-loader less
+
 8.yarn add iview-loader
+
 Uniform iView tag writing specification, all tags can be used in the form of capital letters
 replace 
 `extend (config, { isDev, isClient }) {`
