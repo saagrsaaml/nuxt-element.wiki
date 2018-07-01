@@ -30,7 +30,7 @@ Some plugins might work only for the browser, you can use the ssr: false option 
 We can update our nuxt.config.js to add iview in the vendor bundle:
 ```
 build: {
-    vendor: ['iView']
+    vendor: ['iview']
   }
 ```
 6.create app.less inside assets/
