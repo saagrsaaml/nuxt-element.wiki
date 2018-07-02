@@ -9,6 +9,7 @@
 5.To decide if you’re rendering something on the client or on the server, we can use access properties like **isServer** and **isCient** on our component.
 
 6.**no-ssr** component is used to purposely prevent the component form rendering on the server side.
+
 `  <no-ssr placeholder="Loading...">`
       `<!-- this component will only be rendered on client-side -->`
       `<comments />`
