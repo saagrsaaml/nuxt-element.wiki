@@ -6,7 +6,7 @@
 
 4.But in nuxt, instead of having a blank index.html page, we're preloading the application on a web server and sending rendered HTML as the response to a browser request for every route in order to speed up load times and improve SEO by making it easier for Google to crawl the page.
 
-With a universal application, there will be content on the page like <title> tags and <meta> tags in the <head> and <h1> tags in the <body>before any JavaScript has loaded. Those tags help crawlers determine what’s on the page.
+With a universal application, there will be content on the page like `<title>` tags and `<meta>` tags in the `<head>` and `<h1> `tags in the `<body>`before any JavaScript has loaded. Those tags help crawlers determine what’s on the page.
 
 5.To decide if you’re rendering something on the client or on the server, we can use access properties like **isServer** and **isCient** on our component.
 
