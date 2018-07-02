@@ -146,4 +146,101 @@ export default {
 }
 ```
 
+11.Handling redirects with Nuxt.js.
+According to HubSpot, a 301 redirect is a permanent redirect from one URL to another. 301 redirects send site visitors and search engines to a different URL than the one they originally typed into their browser or selected from a search-engine results page.
 
+301 redirects are common to use when the structure of your website changes and you still want to maintain the ranking power of the original link.
+
+Nuxt helps you with this case by setting you up with a `serverMiddleware` property inside of your `nuxt.config.js` file. The `serverMiddleware` property helps you to set up middleware that will run when the page is rendered on the server-side.
+
+Here’s an example of using this property to set up a function that handles 301 redirects for your application.
+
+```sh
+module.exports = {
+  serverMiddleware: [
+    '~/servermiddleware/seo.js'
+  ]
+};
+```
+
+
+You can define the routes that need to be redirected inside of the file called `/301.json` and import it into `seo.js` middleware.
+```sh
+[
+  { "from": "/old", "to": "/new" },
+  { "from": "/veryold", "to": "/verynew" },
+  { "from": "/too-old", "to": "/new" }
+]
+```
+
+Then you can have the file run through the routes that you defined in `301.json` and have it return a 301 response for each one, along with the appropriate HTTP Headers.
+
+```sh
+const redirects = require('../301.json');
+
+module.exports = function (req, res, next) {
+  
+  const redirect = redirects.find(r => r.from === req.url);
+
+  if (redirect) {
+    console.log(`redirect: ${redirect.from} => ${redirect.to}`);
+    res.writeHead(301, { Location: redirect.to });
+    res.end();
+  } else {
+    next();
+  }
+
+}
+```
+
+12.**The env Property**
+Nuxt.js lets you create environment variables that will be shared for the client and server-side.
+Your `nuxt.config.js`:
+```sh
+...env: {
+    meroAPI: {
+      apiUrl: 'https://snipcart-getcockpit.azurewebsites.net/index.php/rest/api',
+      apiToken: '6c94c9ef3ec3d868df28665d',
+      baseUrl: 'https://snipcart-getcockpit.azurewebsites.net'
+    }
+  }
+...
+```
+example pages/index.vue
+
+```sh
+<template lang="html">
+  <div class="columns is-mobile is-multiline is-centered">
+    <div class="column is-one-third-desktop" v-for="p in products">
+      <small-product :product="p" />
+    </div>
+  </div>
+</template>
+
+<script>
+import axios from 'axios'
+import SmallProduct from '~/components/SmallProduct.vue'
+export default {
+  components: {SmallProduct},
+  async asyncData ({env, params}) {
+    let {data} = await axios.get(`${env.meroAPI.apiUrl}/collections/get/Product?token=${env.meroAPI.apiToken}`)
+    let products = await Promise.all(await data.map(async (p) => {
+      let result = await axios.post(`${env.meroAPI.apiUrl}/mediamanager/thumbnails?token=${env.meroAPI.apiToken}`, {
+        images: [p.Image],
+        w: 300,
+        h: 300,
+        options: {
+          quality: 80,
+          mode: 'resize'
+        }
+      })
+      p.ThumbUrl = `${env.meroAPI.baseUrl}${result.data[p.Image]}`
+      return p
+    }))
+    return {
+      products
+    }
+  }
+}
+</script>
+```
