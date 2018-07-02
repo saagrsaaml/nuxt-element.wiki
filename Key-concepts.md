@@ -24,3 +24,7 @@ env: {
   }
 }
 ```
+
+Nuxt provides a very awesome method for pages component: asyncData. It's important to know that this method can't be used in child components, only in pages components.
+
+This method will allow us to fetch data remotely before rendering the page itself. It's especially useful when creating a static site!
