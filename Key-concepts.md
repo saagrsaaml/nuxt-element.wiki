@@ -1,0 +1,26 @@
+The first thing to understand is the `pages`. A page in Nuxt is kind of a `route`. It's a Vue component that will be automatically added to the application routes. For instance, in the default files, you have this component: `pages/index.vue`. This component will be rendered when you hit your application root URL at `http://localhost:3000` (if you're running the dev server).
+
+If you want to create a products page, you could add a component named `products.vue` in the `pages` folder and then you would get this URL working: https://localhost:3000/products.
+
+Nuxt takes care of the routing automatically; you don't have to register routes or anything. The component will be mounted instantly, and you will even be able to render a statically generated site with it. We'll do this later in the tutorial.
+
+There's also another important concept in Nuxt: `components`. You'll see this folder in the project created by the starter template. In it, you'll want to add child components to be used in your pages. We'll create one in the post.
+
+Another thing we'll see are the `layouts`. Layouts are used to define the skeleton of your site, it's usually where you will add your navigation and footer for example.
+
+Last thing we'll tackle is the `nuxt.config.js` file. It allows you to define which libraries or CSS you want to include globally.
+
+You can also add your own configuration settings if needed. This is what we'll do first, with Cockpit settings. We'll use these when calling Cockpit CMS API to retrieve products data.
+
+Configuring Nuxt.js
+
+Open `nuxt.config.js` and add:
+```sh
+env: {
+  cockpit: {
+    apiUrl: 'https://<cockpit-url>/index.php/rest/api',
+    apiToken: '<api-token>',
+    baseUrl: 'https://<cockpit-url>'
+  }
+}
+```
