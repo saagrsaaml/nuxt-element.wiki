@@ -1,3 +1,13 @@
+**How it works**
+This is what happens when a user visits a Nuxt.js app or navigates to one of its pages via `<nuxt-link>`:
+
+    1.When the user initially visits the app, if the `nuxtServerInit` action is defined in the store,` Nuxt.js` will call it and update the store.
+    2.Next, it executes any existing middleware for the page being visited. Nuxt checks the nuxt.config.js file first for global middleware, then checks the matching layout file (for the requested page), and finally checks the page and its children for middleware — middleware are prioritized in that order.
+    3.If the route being visited is a dynamic route, and a `validate()` method exists for it, the route is validated.
+    4.Then, Nuxt.js calls the `asyncData()` and `fetch()` methods to load data before rendering the page. The `asyncData()` method is used for fetching data and rendering it on the server-side, while the `fetch()` method is used to fill the store before rendering the page.
+    5.At the final step, the page (containing all the proper data) is rendered.
+
+
 The first thing to understand is the `pages`. A page in Nuxt is kind of a `route`. It's a Vue component that will be automatically added to the application routes. For instance, in the default files, you have this component: `pages/index.vue`. This component will be rendered when you hit your application root URL at `http://localhost:3000` (if you're running the dev server).
 
 If you want to create a products page, you could add a component named `products.vue` in the `pages` folder and then you would get this URL working: https://localhost:3000/products.
